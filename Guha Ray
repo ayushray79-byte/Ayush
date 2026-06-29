@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayush Guha Ray — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Base ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0a0a0f;
+  --surface:  #11121a;
+  --card:     #181924;
+  --border:   #272838;
+  --red:      #e50914;       /* Netflix red */
+  --gold:     #f5c518;       /* IMDb gold */
+  --blue:     #00b4d8;       /* Prime cyan */
+  --purple:   #7b2d8b;
+  --green:    #1db954;
+  --text:     #e8e8f0;
+  --muted:    #7f7f9a;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ── Noise overlay ───────────────────────────── */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── Utility ─────────────────────────────────── */
+.tag {
+  display:inline-block; font-size:10px; font-weight:600;
+  font-family:var(--font-mono); letter-spacing:1px; text-transform:uppercase;
+  padding:3px 9px; border-radius:4px;
+}
+.tag-red    { background: rgba(229,9,20,.15); color:var(--red); border:1px solid rgba(229,9,20,.3); }
+.tag-gold   { background: rgba(245,197,24,.12); color:var(--gold); border:1px solid rgba(245,197,24,.3); }
+.tag-blue   { background: rgba(0,180,216,.12); color:var(--blue); border:1px solid rgba(0,180,216,.3); }
+.tag-green  { background: rgba(29,185,84,.12); color:var(--green); border:1px solid rgba(29,185,84,.3); }
+.tag-purple { background: rgba(123,45,139,.2); color:#d988e6; border:1px solid rgba(123,45,139,.4); }
+
+/* ── NAVBAR ──────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 16px 48px;
+  background: linear-gradient(to bottom, rgba(10,10,15,.95) 0%, transparent 100%);
+  backdrop-filter: blur(12px);
+  transition: background .3s;
+}
+.nav-logo {
+  font-family:var(--font-display); font-size:28px; letter-spacing:2px;
+  color:var(--red); text-decoration:none;
+}
+.nav-logo span { color:var(--text); }
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a {
+  color:var(--muted); text-decoration:none; font-size:13px; font-weight:500;
+  letter-spacing:.5px; transition:color .2s;
+}
+.nav-links a:hover { color:var(--text); }
+
+/* ── HERO ────────────────────────────────────── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 0 48px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(229,9,20,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(0,180,216,.06) 0%, transparent 70%);
+}
+
+.hero-grid {
+  position:absolute; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-content { position:relative; z-index:1; max-width:720px; }
+
+.hero-eyebrow {
+  display:flex; align-items:center; gap:12px; margin-bottom:24px;
+}
+.hero-eyebrow-line { width:40px; height:2px; background:var(--red); }
+
+.hero-level {
+  font-family:var(--font-mono); font-size:12px; color:var(--gold);
+  letter-spacing:2px; text-transform:uppercase;
+}
+
+.hero-name {
+  font-family:var(--font-display);
+  font-size: clamp(64px, 9vw, 110px);
+  line-height: .92;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.hero-name .first { color: var(--text); }
+.hero-name .last  { color: var(--red); display:block; }
+
+.hero-title {
+  font-size: 14px; color: var(--blue);
+  letter-spacing: 4px; text-transform: uppercase; font-weight: 500;
+  margin-bottom: 28px; font-family:var(--font-mono);
+}
+
+.hero-bio {
+  font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.hero-stats {
+  display: flex; gap: 32px; margin-bottom: 40px;
+}
+.stat-block { text-align:left; }
+.stat-num {
+  font-family:var(--font-display); font-size:42px; line-height:1;
+  color:var(--gold);
+}
+.stat-label { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+
+.hero-ctas { display:flex; gap:14px; flex-wrap:wrap; }
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--red); color:#fff; border:none;
+  padding:13px 28px; font-size:14px; font-weight:600;
+  border-radius:4px; cursor:pointer; text-decoration:none;
+  transition: transform .15s, box-shadow .15s;
+  letter-spacing:.5px;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(229,9,20,.4); }
+
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--border);
+  padding:13px 28px; font-size:14px; font-weight:600;
+  border-radius:4px; cursor:pointer; text-decoration:none;
+  transition: background .15s, transform .15s;
+  letter-spacing:.5px;
+}
+.btn-secondary:hover { background:rgba(255,255,255,.14); transform:translateY(-2px); }
+
+/* Hero right — XP card */
+.hero-right {
+  position:absolute; right:48px; top:50%; transform:translateY(-50%);
+  z-index:1;
+}
+
+.xp-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px; width:280px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(229,9,20,.1);
+}
+.xp-card-title {
+  font-family:var(--font-mono); font-size:10px; letter-spacing:2px;
+  color:var(--muted); text-transform:uppercase; margin-bottom:16px;
+}
+.xp-avatar {
+  width:64px; height:64px; border-radius:50%;
+  border:2px solid var(--red); margin-bottom:14px;
+  background: linear-gradient(135deg, #e50914, #7b2d8b);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:28px; color:#fff;
+}
+.xp-name { font-weight:700; font-size:16px; margin-bottom:2px; }
+.xp-class { font-family:var(--font-mono); font-size:11px; color:var(--gold); margin-bottom:18px; }
+
+.xp-bar-label {
+  display:flex; justify-content:space-between;
+  font-size:11px; color:var(--muted); margin-bottom:5px;
+}
+.xp-bar { height:6px; background:var(--border); border-radius:3px; margin-bottom:14px; overflow:hidden; }
+.xp-bar-fill {
+  height:100%; border-radius:3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transition: width 1.5s cubic-bezier(.16,1,.3,1);
+}
+
+.xp-badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+.badge {
+  font-size:18px; cursor:default;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+  transition: transform .2s;
+}
+.badge:hover { transform:scale(1.3); }
+
+/* ── SECTION WRAPPER ─────────────────────────── */
+section { padding: 80px 48px; }
+.section-eyebrow {
+  display:flex; align-items:center; gap:14px; margin-bottom:14px;
+}
+.section-eyebrow-line { width:30px; height:2px; background:var(--red); }
+.section-num { font-family:var(--font-mono); font-size:11px; color:var(--red); letter-spacing:2px; }
+.section-title {
+  font-family:var(--font-display); font-size:clamp(36px,5vw,56px);
+  letter-spacing:2px; line-height:1.0; margin-bottom:48px;
+}
+.section-title span { color:var(--red); }
+
+/* ── ABOUT / PLAYER PROFILE ──────────────────── */
+#about { background: var(--surface); }
+
+.profile-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+}
+
+.profile-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px;
+  transition: border-color .25s, transform .25s;
+}
+.profile-card:hover { border-color: rgba(229,9,20,.4); transform:translateY(-3px); }
+
+.profile-card h3 {
+  font-family:var(--font-mono); font-size:12px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted); margin-bottom:20px;
+}
+
+.skill-row { margin-bottom:16px; }
+.skill-top { display:flex; justify-content:space-between; margin-bottom:5px; }
+.skill-name { font-size:13px; font-weight:500; }
+.skill-pct  { font-family:var(--font-mono); font-size:12px; color:var(--gold); }
+.skill-bar  { height:4px; background:var(--border); border-radius:2px; overflow:hidden; }
+.skill-fill {
+  height:100%; border-radius:2px;
+  background:linear-gradient(90deg,var(--blue),var(--green));
+  width: 0; transition:width 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.lang-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.lang-item {
+  background:var(--surface); border-radius:8px; padding:12px 14px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.lang-name { font-size:13px; font-weight:500; }
+.lang-level { font-family:var(--font-mono); font-size:10px; color:var(--blue); letter-spacing:1px; }
+
+/* ── EXPERIENCE (Netflix row) ────────────────── */
+#experience { background:var(--bg); }
+
+.exp-row {
+  display:flex; gap:20px; overflow-x:auto; padding-bottom:16px;
+  scrollbar-width:thin; scrollbar-color:var(--red) transparent;
+  scroll-snap-type:x mandatory;
+}
+.exp-row::-webkit-scrollbar { height:3px; }
+.exp-row::-webkit-scrollbar-thumb { background:var(--red); }
+
+.exp-card {
+  flex:0 0 320px; scroll-snap-align:start;
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:28px; cursor:pointer;
+  transition:transform .25s, border-color .25s, box-shadow .25s;
+  position:relative; overflow:hidden;
+}
+.exp-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--red),var(--purple));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
+}
+.exp-card:hover { transform:translateY(-6px) scale(1.02); border-color:rgba(229,9,20,.3); box-shadow:0 20px 50px rgba(0,0,0,.5); }
+.exp-card:hover::before { transform:scaleX(1); }
+
+.exp-company {
+  font-family:var(--font-display); font-size:20px; letter-spacing:1px; margin-bottom:4px;
+}
+.exp-role { font-size:13px; color:var(--blue); font-weight:600; margin-bottom:4px; }
+.exp-period { font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-bottom:16px; }
+.exp-bullets { list-style:none; }
+.exp-bullets li {
+  font-size:12.5px; color:var(--muted); line-height:1.6; padding-left:14px;
+  position:relative; margin-bottom:6px;
+}
+.exp-bullets li::before { content:'▸'; position:absolute; left:0; color:var(--red); }
+.exp-xp-badge {
+  position:absolute; top:18px; right:18px;
+  background:rgba(245,197,24,.1); border:1px solid rgba(245,197,24,.3);
+  border-radius:6px; padding:4px 8px;
+  font-family:var(--font-mono); font-size:10px; color:var(--gold); font-weight:600;
+}
+
+/* ── SKILLS — Gamified ───────────────────────── */
+#skills { background:var(--surface); }
+
+.skills-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px;
+}
+.skill-category {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px;
+  transition:border-color .25s, transform .25s;
+}
+.skill-category:hover { border-color:rgba(0,180,216,.3); transform:translateY(-3px); }
+.skill-cat-header {
+  display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.skill-cat-icon { font-size:22px; }
+.skill-cat-title { font-weight:700; font-size:15px; }
+.skill-cat-level {
+  margin-left:auto; font-family:var(--font-mono); font-size:10px;
+  color:var(--gold); letter-spacing:1px;
+}
+.skill-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.skill-pill {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:100px; padding:5px 12px;
+  font-size:12px; color:var(--text); font-weight:500;
+  transition:background .2s, border-color .2s, transform .2s;
+  cursor:default;
+}
+.skill-pill:hover { background:rgba(229,9,20,.1); border-color:rgba(229,9,20,.3); transform:scale(1.05); }
+
+/* ── PROJECTS / QUESTS ───────────────────────── */
+#projects { background:var(--bg); }
+
+.quests-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px;
+}
+.quest-card {
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:28px; position:relative; overflow:hidden;
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.quest-card:hover { border-color:rgba(245,197,24,.3); transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,.5); }
+
+.quest-glow {
+  position:absolute; top:-40px; right:-40px; width:150px; height:150px;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(245,197,24,.08) 0%, transparent 70%);
+}
+.quest-status { margin-bottom:14px; }
+.quest-title { font-family:var(--font-display); font-size:22px; letter-spacing:1px; margin-bottom:6px; }
+.quest-org { font-size:13px; color:var(--muted); margin-bottom:14px; }
+.quest-desc { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:18px; }
+.quest-rewards { display:flex; gap:8px; flex-wrap:wrap; }
+
+/* ── EDUCATION ───────────────────────────────── */
+#education { background:var(--surface); }
+
+.edu-timeline { display:flex; flex-direction:column; gap:24px; max-width:700px; }
+.edu-item {
+  display:flex; gap:24px;
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px;
+  transition:border-color .25s, transform .25s;
+}
+.edu-item:hover { border-color:rgba(0,180,216,.3); transform:translateX(6px); }
+.edu-icon {
+  width:48px; height:48px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.edu-body { flex:1; }
+.edu-degree { font-weight:700; font-size:16px; margin-bottom:3px; }
+.edu-school { font-size:14px; color:var(--blue); margin-bottom:3px; }
+.edu-meta { font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-bottom:10px; }
+.edu-gpa { display:inline-flex; align-items:center; gap:6px; }
+.gpa-star { color:var(--gold); font-size:13px; }
+.gpa-text { font-family:var(--font-mono); font-size:12px; color:var(--gold); }
+
+/* ── ACHIEVEMENTS ────────────────────────────── */
+#achievements { background:var(--bg); }
+
+.achievements-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;
+}
+.achievement {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px;
+  text-align:center; cursor:default;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  position:relative;
+}
+.achievement.unlocked { border-color:rgba(245,197,24,.2); }
+.achievement.unlocked:hover {
+  transform:translateY(-4px) scale(1.02);
+  border-color:rgba(245,197,24,.5);
+  box-shadow:0 8px 30px rgba(245,197,24,.1);
+}
+.achievement.locked { opacity:.35; filter:grayscale(1); }
+.achievement-icon { font-size:40px; margin-bottom:10px; display:block; }
+.achievement-name { font-weight:700; font-size:13px; margin-bottom:4px; }
+.achievement-desc { font-size:11px; color:var(--muted); line-height:1.4; }
+.achievement-badge {
+  position:absolute; top:10px; right:10px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--green); display:flex; align-items:center; justify-content:center;
+  font-size:9px;
+}
+.achievement.locked .achievement-badge { background:var(--muted); }
+
+/* ── CONTACT ─────────────────────────────────── */
+#contact { background:var(--surface); }
+
+.contact-inner {
+  max-width:600px;
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:48px;
+}
+.contact-title {
+  font-family:var(--font-display); font-size:40px; letter-spacing:2px;
+  margin-bottom:12px;
+}
+.contact-sub { font-size:15px; color:var(--muted); margin-bottom:32px; line-height:1.6; }
+.contact-links { display:flex; flex-direction:column; gap:14px; }
+.contact-link {
+  display:flex; align-items:center; gap:14px;
+  background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  padding:14px 18px; text-decoration:none; color:var(--text);
+  transition:border-color .2s, background .2s, transform .2s;
+}
+.contact-link:hover { border-color:rgba(229,9,20,.4); background:rgba(229,9,20,.06); transform:translateX(6px); }
+.contact-link-icon { font-size:18px; }
+.contact-link-text { flex:1; }
+.contact-link-label { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+.contact-link-val { font-size:14px; font-weight:500; }
+.contact-link-arrow { color:var(--muted); font-size:16px; }
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  background:var(--bg); padding:32px 48px;
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.footer-left { font-family:var(--font-mono); font-size:12px; color:var(--muted); }
+.footer-right { font-family:var(--font-mono); font-size:12px; color:var(--muted); }
+.footer-right span { color:var(--red); }
+
+/* ── SCROLL REVEAL ───────────────────────────── */
+.reveal {
+  opacity:0; transform:translateY(32px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+.reveal-delay-4 { transition-delay:.4s; }
+
+/* ── CURSOR GLOW ─────────────────────────────── */
+#cursor-glow {
+  position:fixed; pointer-events:none; z-index:9998;
+  width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle, rgba(229,9,20,.04) 0%, transparent 70%);
+  transform:translate(-50%,-50%);
+  transition: left .08s, top .08s;
+}
+
+/* ── TOAST POPUP ─────────────────────────────── */
+#toast {
+  position:fixed; bottom:32px; right:32px; z-index:2000;
+  background:var(--card); border:1px solid rgba(245,197,24,.4);
+  border-radius:12px; padding:16px 20px; min-width:260px;
+  display:flex; align-items:flex-start; gap:14px;
+  box-shadow:0 8px 40px rgba(0,0,0,.6);
+  transform:translateY(120%); opacity:0;
+  transition:transform .4s cubic-bezier(.16,1,.3,1), opacity .4s;
+}
+#toast.show { transform:translateY(0); opacity:1; }
+.toast-icon { font-size:28px; }
+.toast-body { flex:1; }
+.toast-title { font-weight:700; font-size:14px; margin-bottom:2px; }
+.toast-sub { font-size:12px; color:var(--muted); }
+.toast-xp { font-family:var(--font-mono); font-size:12px; color:var(--gold); font-weight:600; margin-top:4px; }
+
+/* ── PROGRESS BAR (top of page) ─────────────── */
+#progress-bar {
+  position:fixed; top:0; left:0; height:2px; z-index:2000;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  width:0%; transition:width .1s;
+}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:900px){
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  #hero { padding:80px 24px 40px; flex-direction:column; align-items:flex-start; }
+  .hero-right { position:relative; right:auto; top:auto; transform:none; margin-top:40px; }
+  .xp-card { width:100%; }
+  section { padding:60px 24px; }
+  .profile-grid { grid-template-columns:1fr; }
+  footer { padding:24px; }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *, *::before, *::after { animation:none!important; transition:none!important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Cursor glow -->
+<div id="cursor-glow"></div>
+
+<!-- Achievement Toast -->
+<div id="toast">
+  <div class="toast-icon">🏆</div>
+  <div class="toast-body">
+    <div class="toast-title" id="toast-title">Achievement Unlocked!</div>
+    <div class="toast-sub" id="toast-sub">You discovered a new section</div>
+    <div class="toast-xp" id="toast-xp">+150 XP</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AGR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Quests</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-level">⚔️ LVL 23 · ENTREPRENEUR · UNLOCKED</span>
+    </div>
+
+    <h1 class="hero-name">
+      <span class="first">Ayush</span>
+      <span class="last">Guha Ray</span>
+    </h1>
+
+    <div class="hero-title">Startup Founder · Growth Strategist · Builder</div>
+
+    <p class="hero-bio">
+      Masters student in Entrepreneurship at THI Ingolstadt. Founder of CookyCube.
+      Former auditor turned hardware startup co-founder — turning compliance thinking
+      into competitive advantage.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Customers Served</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">▶ Connect Now</a>
+      <a href="#experience" class="btn-secondary">📁 View Experience</a>
+      <a href="https://linkedin.com/in/ayush-guha-ray-960358222/" target="_blank" class="btn-secondary">🔗 LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- XP Card -->
+  <div class="hero-right">
+    <div class="xp-card">
+      <div class="xp-card-title">🎮 Player Profile</div>
+      <div class="xp-avatar">A</div>
+      <div class="xp-name">Ayush Guha Ray</div>
+      <div class="xp-class">⚡ Startup Founder · Class S</div>
+
+      <div class="xp-bar-label"><span>Entrepreneurship XP</span><span>8,400 / 10,000</span></div>
+      <div class="xp-bar"><div class="xp-bar-fill" data-width="84%"></div></div>
+
+      <div class="xp-bar-label"><span>Marketing XP</span><span>7,200 / 10,000</span></div>
+      <div class="xp-bar"><div class="xp-bar-fill" data-width="72%" style="background:linear-gradient(90deg,var(--blue),var(--purple))"></div></div>
+
+      <div class="xp-bar-label"><span>Finance XP</span><span>7,800 / 10,000</span></div>
+      <div class="xp-bar"><div class="xp-bar-fill" data-width="78%" style="background:linear-gradient(90deg,var(--green),var(--blue))"></div></div>
+
+      <div class="xp-badges">
+        <span class="badge" title="Founder">🚀</span>
+        <span class="badge" title="Auditor">📊</span>
+        <span class="badge" title="Multilingual">🌍</span>
+        <span class="badge" title="Sales Pro">💰</span>
+        <span class="badge" title="BayStartUP">🏆</span>
+        <span class="badge" title="THI Student">🎓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABOUT ══════════════════════════ -->
+<section id="about">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// PLAYER STATS</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Character <span>Profile</span></h2>
+
+  <div class="profile-grid">
+    <div class="profile-card reveal reveal-delay-1">
+      <h3>📊 Core Competencies</h3>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Entrepreneurship</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="92%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Financial Analysis</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="88%" style="background:linear-gradient(90deg,var(--gold),var(--red))"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Digital Marketing</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85%" style="background:linear-gradient(90deg,var(--purple),var(--blue))"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Sales & CRM</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80%" style="background:linear-gradient(90deg,var(--green),var(--blue))"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Strategic Planning</span><span class="skill-pct">87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="87%"></div></div>
+      </div>
+    </div>
+
+    <div class="profile-card reveal reveal-delay-2">
+      <h3>🌍 Languages Unlocked</h3>
+      <div class="lang-grid">
+        <div class="lang-item"><span class="lang-name">🇬🇧 English</span><span class="lang-level">Professional</span></div>
+        <div class="lang-item"><span class="lang-name">🇩🇪 Deutsch</span><span class="lang-level">Intermediate</span></div>
+        <div class="lang-item"><span class="lang-name">🇮🇳 Hindi</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span class="lang-name">🇮🇳 Bengali</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span class="lang-name">🇮🇳 Punjabi</span><span class="lang-level">Native</span></div>
+      </div>
+    </div>
+
+    <div class="profile-card reveal reveal-delay-3">
+      <h3>🧠 Management Traits</h3>
+      <div class="skill-tags" style="margin-top:4px;">
+        <span class="skill-pill">Time Management</span>
+        <span class="skill-pill">Team Work</span>
+        <span class="skill-pill">Strategic Planning</span>
+        <span class="skill-pill">Concept Development</span>
+        <span class="skill-pill">Project Leadership</span>
+        <span class="skill-pill">Decision Making</span>
+        <span class="skill-pill">Creativity</span>
+        <span class="skill-pill">Positive Mindset</span>
+        <span class="skill-pill">Responsibility</span>
+      </div>
+    </div>
+
+    <div class="profile-card reveal reveal-delay-4">
+      <h3>🏙️ Location & Status</h3>
+      <div style="margin-bottom:14px">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">Current Location</div>
+        <div style="font-size:15px;font-weight:600;">📍 Ingolstadt, Bavaria, Germany</div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">Status</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);"></div>
+          <span style="font-size:14px;font-weight:600;color:var(--green);">Actively Building</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">Current Mission</div>
+        <div style="font-size:14px;font-weight:600;">🍳 Co-Founder @ CookyCube</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">THI × SCE Munich Incubator</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EXPERIENCE ════════════════════ -->
+<section id="experience">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// BATTLE HISTORY</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Work <span>Experience</span></h2>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:28px;" class="reveal reveal-delay-2">← Scroll horizontally to view all roles</p>
+
+  <div class="exp-row reveal">
+    <!-- Card 1 -->
+    <div class="exp-card">
+      <div class="exp-xp-badge">+800 XP</div>
+      <div class="exp-company">UGG</div>
+      <div class="exp-role">Work Student — Sales</div>
+      <div class="exp-period">Jan 2026 – Mar 2026 · Ingolstadt, Germany</div>
+      <span class="tag tag-blue" style="margin-bottom:14px;display:inline-block;">Sales</span>
+      <ul class="exp-bullets">
+        <li>Professional customer consultation in German & English</li>
+        <li>Tailored product recommendations to boost satisfaction</li>
+        <li>Solution-oriented complaint & exchange handling</li>
+        <li>Smooth store operations through effective team coordination</li>
+      </ul>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="exp-card">
+      <div class="exp-xp-badge">+1,400 XP</div>
+      <div class="exp-company">V. MEHTA & CO</div>
+      <div class="exp-role">Internal Auditor</div>
+      <div class="exp-period">Jan 2024 – Sep 2026 · Kolkata, India</div>
+      <span class="tag tag-gold" style="margin-bottom:14px;display:inline-block;">Finance</span>
+      <ul class="exp-bullets">
+        <li>Bank reconciliations per GAAP & IFRS standards</li>
+        <li>Supply chain monitoring & vendor payment processing</li>
+        <li>Financial audits, risk assessments & internal controls</li>
+        <li>Excel (Pivot Tables, Macros) + Tally ERP reporting</li>
+        <li>Inventory management & quality verification</li>
+      </ul>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="exp-card">
+      <div class="exp-xp-badge">+1,800 XP</div>
+      <div class="exp-company">HEALTHY CORNER</div>
+      <div class="exp-role">Founder</div>
+      <div class="exp-period">Feb 2022 – May 2024 · Kolkata, India</div>
+      <span class="tag tag-red" style="margin-bottom:14px;display:inline-block;">Founder</span>
+      <ul class="exp-bullets">
+        <li>200+ customers served through tailored solutions</li>
+        <li>Social media campaigns on Instagram & WhatsApp</li>
+        <li>Market research across 20+ gyms in Kolkata</li>
+        <li>Digital marketing materials via Canva</li>
+        <li>Partnerships and local promotional activities</li>
+      </ul>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="exp-card">
+      <div class="exp-xp-badge">+600 XP</div>
+      <div class="exp-company">QUALITY HYDRAULICS</div>
+      <div class="exp-role">Intern — Supervisor</div>
+      <div class="exp-period">Mar 2023 – May 2023 · Kolkata, India</div>
+      <span class="tag tag-purple" style="margin-bottom:14px;display:inline-block;">Operations</span>
+      <ul class="exp-bullets">
+        <li>Monitored workflows & workforce productivity</li>
+        <li>Supported KPI development & reporting for engineers</li>
+        <li>Ensured product quality compliance standards</li>
+      </ul>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="exp-card">
+      <div class="exp-xp-badge">+700 XP</div>
+      <div class="exp-company">TRANSFORMATION & STRENGTH</div>
+      <div class="exp-role">Management Intern</div>
+      <div class="exp-period">Feb 2021 – Feb 2022 · Kolkata, India</div>
+      <span class="tag tag-green" style="margin-bottom:14px;display:inline-block;">Retail</span>
+      <ul class="exp-bullets">
+        <li>Hit monthly sales targets for nutrition products</li>
+        <li>Managed inventory, stock rotation & presentation</li>
+        <li>Built long-term customer relationships & memberships</li>
+        <li>Used CRM for targeted customer engagement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SKILLS ════════════════════════ -->
+<section id="skills">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// SKILL TREE</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Abilities <span>Unlocked</span></h2>
+
+  <div class="skills-grid">
+    <div class="skill-category reveal reveal-delay-1">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">💻</span>
+        <span class="skill-cat-title">Technical</span>
+        <span class="skill-cat-level">LVL 4</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-pill">Replit AI</span>
+        <span class="skill-pill">Google Sheets</span>
+        <span class="skill-pill">Looker Studio</span>
+        <span class="skill-pill">Duet AI</span>
+        <span class="skill-pill">Salesforce B2C</span>
+        <span class="skill-pill">Tally Prime</span>
+        <span class="skill-pill">MS Office</span>
+        <span class="skill-pill">ML Basics</span>
+        <span class="skill-pill">Figma</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal reveal-delay-2">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">📣</span>
+        <span class="skill-cat-title">Marketing</span>
+        <span class="skill-cat-level">LVL 5</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-pill">Digital Marketing</span>
+        <span class="skill-pill">Instagram</span>
+        <span class="skill-pill">WhatsApp Marketing</span>
+        <span class="skill-pill">Email Marketing</span>
+        <span class="skill-pill">Campaign Management</span>
+        <span class="skill-pill">Canva</span>
+        <span class="skill-pill">Adobe</span>
+        <span class="skill-pill">Brand Marketing</span>
+        <span class="skill-pill">Web Content</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal reveal-delay-3">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">💰</span>
+        <span class="skill-cat-title">Finance</span>
+        <span class="skill-cat-level">LVL 5</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-pill">Financial Modelling</span>
+        <span class="skill-pill">Financial Analysis</span>
+        <span class="skill-pill">Audit Compliance</span>
+        <span class="skill-pill">Data Analysis</span>
+        <span class="skill-pill">KPI Tracking</span>
+        <span class="skill-pill">GAAP / IFRS</span>
+        <span class="skill-pill">Tally ERP</span>
+        <span class="skill-pill">Budgeting</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal reveal-delay-4">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">🚀</span>
+        <span class="skill-cat-title">Business</span>
+        <span class="skill-cat-level">LVL 6</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-pill">Business Development</span>
+        <span class="skill-pill">Business Incubation</span>
+        <span class="skill-pill">Project Management</span>
+        <span class="skill-pill">Startup Growth</span>
+        <span class="skill-pill">Process Improvement</span>
+        <span class="skill-pill">Operational Efficiency</span>
+        <span class="skill-pill">Cold Calling</span>
+        <span class="skill-pill">CRM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROJECTS ══════════════════════ -->
+<section id="projects">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// ACTIVE QUESTS</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Projects <span>& Missions</span></h2>
+
+  <div class="quests-grid">
+    <div class="quest-card reveal reveal-delay-1">
+      <div class="quest-glow"></div>
+      <div class="quest-status"><span class="tag tag-green">🟢 Active</span></div>
+      <div class="quest-title">CookyCube</div>
+      <div class="quest-org">THI × SCE Munich Incubator · 2025 – Present</div>
+      <div class="quest-desc">Co-founder of a screen-free audio cooking companion for children aged 4–8 using NFC recipe cards and character narration. Hardware startup competing in BayStartUP 2026.</div>
+      <div class="quest-rewards">
+        <span class="tag tag-gold">🏆 BayStartUP</span>
+        <span class="tag tag-blue">🔧 Hardware</span>
+        <span class="tag tag-purple">🎯 EdTech</span>
+      </div>
+    </div>
+
+    <div class="quest-card reveal reveal-delay-2">
+      <div class="quest-glow"></div>
+      <div class="quest-status"><span class="tag tag-gold">✅ Completed</span></div>
+      <div class="quest-title">Healthy Corner</div>
+      <div class="quest-org">Kolkata, India · 2022 – 2024</div>
+      <div class="quest-desc">Founded and scaled a nutrition startup serving 200+ customers. Ran Instagram & WhatsApp campaigns, conducted surveys across 20+ gyms, and built a complete brand from scratch.</div>
+      <div class="quest-rewards">
+        <span class="tag tag-green">💪 200+ customers</span>
+        <span class="tag tag-red">📱 Social Media</span>
+      </div>
+    </div>
+
+    <div class="quest-card reveal reveal-delay-3">
+      <div class="quest-glow"></div>
+      <div class="quest-status"><span class="tag tag-gold">✅ Completed</span></div>
+      <div class="quest-title">Calcutta Punjab Club Audit</div>
+      <div class="quest-org">Kolkata, India · May 2023</div>
+      <div class="quest-desc">Conducted full financial audit — reviewed balance sheets in Tally ERP, verified inventory, monitored membership fees, and reconciled records for accuracy and compliance.</div>
+      <div class="quest-rewards">
+        <span class="tag tag-gold">📊 Tally ERP</span>
+        <span class="tag tag-blue">📋 Compliance</span>
+      </div>
+    </div>
+
+    <div class="quest-card reveal reveal-delay-4">
+      <div class="quest-glow"></div>
+      <div class="quest-status"><span class="tag tag-gold">✅ Completed</span></div>
+      <div class="quest-title">Protein Sales Campaign</div>
+      <div class="quest-org">Transformation & Strength · 2021</div>
+      <div class="quest-desc">Executed a 3-month sales campaign resulting in 150+ protein products sold, 100+ creatine units, and 100+ EAA/BCAA products — all through targeted customer engagement.</div>
+      <div class="quest-rewards">
+        <span class="tag tag-green">🥇 150+ Units Sold</span>
+        <span class="tag tag-red">💊 Nutrition</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EDUCATION ════════════════════ -->
+<section id="education">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// SKILL UNLOCKS</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Education <span>Path</span></h2>
+
+  <div class="edu-timeline">
+    <div class="edu-item reveal reveal-delay-1">
+      <div class="edu-icon" style="background:rgba(229,9,20,.1);">🎓</div>
+      <div class="edu-body">
+        <div class="edu-degree">Masters in Entrepreneurship & Corporate Venturing</div>
+        <div class="edu-school">Technische Hochschule Ingolstadt</div>
+        <div class="edu-meta">Oct 2025 – Present · Ingolstadt, Germany · EQF Level 7</div>
+        <div class="edu-gpa">
+          <span class="gpa-star">★★★★☆</span>
+          <span class="gpa-text">Avg. 2.1 GPA · Business Administration</span>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-red">MBA</span>
+          <span class="tag tag-blue">EQF 7</span>
+          <span class="tag tag-gold">SCE Incubator</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item reveal reveal-delay-2">
+      <div class="edu-icon" style="background:rgba(0,180,216,.1);">📚</div>
+      <div class="edu-body">
+        <div class="edu-degree">Bachelor of Commerce</div>
+        <div class="edu-school">University of Calcutta</div>
+        <div class="edu-meta">Aug 2020 – Sep 2023 · Kolkata, India · EQF Level 6</div>
+        <div class="edu-gpa">
+          <span class="gpa-star">★★★☆☆</span>
+          <span class="gpa-text">Avg. 2.4 GPA · Commerce & Finance</span>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-blue">B.Com</span>
+          <span class="tag tag-gold">EQF 6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ ACHIEVEMENTS ═════════════════════ -->
+<section id="achievements">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// TROPHY ROOM</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Achievements <span>Unlocked</span></h2>
+
+  <div class="achievements-grid">
+    <div class="achievement unlocked reveal reveal-delay-1" data-achievement="Startup Founder" data-xp="500">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">🚀</span>
+      <div class="achievement-name">Startup Founder</div>
+      <div class="achievement-desc">Founded Healthy Corner from scratch, serving 200+ customers</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-2" data-achievement="Multilingual" data-xp="300">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">🌍</span>
+      <div class="achievement-name">Polyglot</div>
+      <div class="achievement-desc">Fluent in 5 languages across 3 continents of influence</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-3" data-achievement="Incubator Entry" data-xp="600">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">🏢</span>
+      <div class="achievement-name">Incubator Entry</div>
+      <div class="achievement-desc">Accepted into SCE Munich startup incubator with CookyCube</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-4" data-achievement="Certified Auditor" data-xp="400">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">📊</span>
+      <div class="achievement-name">Certified Auditor</div>
+      <div class="achievement-desc">Full GAAP/IFRS compliance auditing at V. Mehta & Co</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-1" data-achievement="150+ Sales" data-xp="350">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">💰</span>
+      <div class="achievement-name">Sales Machine</div>
+      <div class="achievement-desc">Sold 150+ protein products in a single 3-month campaign</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-2" data-achievement="Germany Unlocked" data-xp="700">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">🇩🇪</span>
+      <div class="achievement-name">Germany Unlocked</div>
+      <div class="achievement-desc">Relocated to Germany for Masters while working in German</div>
+    </div>
+
+    <div class="achievement unlocked reveal reveal-delay-3" data-achievement="Co-Founder" data-xp="800">
+      <div class="achievement-badge">✓</div>
+      <span class="achievement-icon">🤝</span>
+      <div class="achievement-name">Co-Founder</div>
+      <div class="achievement-desc">Co-founded CookyCube with a team of 4 at THI</div>
+    </div>
+
+    <div class="achievement locked reveal reveal-delay-4">
+      <div class="achievement-badge">?</div>
+      <span class="achievement-icon">🦄</span>
+      <div class="achievement-name">Unicorn Hunter</div>
+      <div class="achievement-desc">Build a company valued at €1B+ — LOCKED</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-num">// SEND MESSAGE</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Let's <span>Connect</span></h2>
+
+  <div class="contact-inner reveal reveal-delay-2">
+    <div class="contact-title">Ready to Level Up?</div>
+    <p class="contact-sub">Whether you're building something, investing in something, or want to talk CookyCube, hardware startups, or German bureaucracy — hit me up.</p>
+
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:ayushray79@gmail.com">
+        <span class="contact-link-icon">📧</span>
+        <div class="contact-link-text">
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-val">ayushray79@gmail.com</div>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+
+      <a class="contact-link" href="tel:+4915565592865">
+        <span class="contact-link-icon">📱</span>
+        <div class="contact-link-text">
+          <div class="contact-link-label">Phone</div>
+          <div class="contact-link-val">+49 155 655 92865</div>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+
+      <a class="contact-link" href="https://linkedin.com/in/ayush-guha-ray-960358222/" target="_blank">
+        <span class="contact-link-icon">💼</span>
+        <div class="contact-link-text">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-val">ayush-guha-ray-960358222</div>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+
+      <a class="contact-link" href="#" onclick="return false;" style="cursor:default;">
+        <span class="contact-link-icon">📍</span>
+        <div class="contact-link-text">
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-val">Zeppelinstr 134, 85051 Ingolstadt, Germany</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">AYUSH GUHA RAY · PORTFOLIO · 2026</div>
+  <div class="footer-right">Built with <span>♥</span> · Ingolstadt, Germany</div>
+</footer>
+
+<script>
+// ── Progress bar ─────────────────────────────
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+});
+
+// ── Cursor glow ──────────────────────────────
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+});
+
+// ── Scroll reveal ────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── Skill bars animation ─────────────────────
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const fills = e.target.querySelectorAll('.skill-fill, .xp-bar-fill');
+      fills.forEach(f => {
+        f.style.width = f.dataset.width || f.getAttribute('data-width') || '80%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('#about, #hero .xp-card').forEach(el => barObs.observe(el));
+
+// Trigger XP bars on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.xp-bar-fill').forEach(f => {
+      f.style.width = f.dataset.width || '80%';
+    });
+  }, 600);
+});
+
+// ── Achievement toasts ───────────────────────
+const toast     = document.getElementById('toast');
+const toastTitle = document.getElementById('toast-title');
+const toastSub  = document.getElementById('toast-sub');
+const toastXP   = document.getElementById('toast-xp');
+let toastQueue  = [];
+let toastActive = false;
+
+function showToast(title, sub, xp){
+  toastQueue.push({title, sub, xp});
+  if(!toastActive) nextToast();
+}
+function nextToast(){
+  if(!toastQueue.length){ toastActive=false; return; }
+  toastActive = true;
+  const {title,sub,xp} = toastQueue.shift();
+  toastTitle.textContent = title;
+  toastSub.textContent = sub;
+  toastXP.textContent = '+' + xp + ' XP';
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(nextToast, 500);
+  }, 3200);
+}
+
+const achievementEls = document.querySelectorAll('.achievement.unlocked');
+const achObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const name = e.target.dataset.achievement;
+      const xp   = e.target.dataset.xp;
+      if(name) showToast('🏆 Achievement Unlocked!', name, xp);
+      achObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+achievementEls.forEach(el => achObs.observe(el));
+
+// Section unlock toasts
+const sections = [
+  { id:'about',       title:'🧬 Character Loaded', sub:'Player profile revealed', xp: 100 },
+  { id:'experience',  title:'⚔️ Battle History',   sub:'Work experience unlocked', xp: 150 },
+  { id:'skills',      title:'🌳 Skill Tree',       sub:'All abilities visible', xp: 120 },
+  { id:'projects',    title:'🗺️ Quest Log Open',   sub:'Projects revealed', xp: 200 },
+  { id:'education',   title:'📖 Lore Unlocked',    sub:'Education path discovered', xp: 80 },
+];
+sections.forEach(s => {
+  const el = document.getElementById(s.id);
+  if(!el) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        showToast(s.title, s.sub, s.xp);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  obs.observe(el);
+});
+
+// Smooth reveal for skill fills in about section
+const aboutObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(f => {
+        f.style.width = f.dataset.width || '80%';
+      });
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.profile-card').forEach(c => aboutObs.observe(c));
+</script>
+</body>
+</html>
